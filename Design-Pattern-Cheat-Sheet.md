@@ -312,3 +312,278 @@ const proxy = new ImageLoaderProxy();
 const image1 = proxy.load('path/to/image.jpg');
 const image2 = proxy.load('path/to/image.jpg');  // Returns cached image
 ```
+
+---
+
+# 7. Iterator Pattern
+
+## Purpose:
+Provides a way to access elements of a collection sequentially without exposing its underlying representation.
+
+## Usage Example:
+Iterating over a collection of images for processing.
+
+## Code:
+
+```ts
+interface Iterator<T> {
+    next(): T | null;
+    hasNext(): boolean;
+}
+
+class ImageCollection implements Iterator<Image> {
+    private images: Image[] = [];
+    private index = 0;
+
+    constructor(images: Image[]) {
+        this.images = images;
+    }
+
+    next(): Image | null {
+        return this.hasNext() ? this.images[this.index++] : null;
+    }
+
+    hasNext(): boolean {
+        return this.index < this.images.length;
+    }
+}
+```
+
+```ts
+// Usage:
+const images = [
+    new Image(new ArrayBuffer(1000), 640, 480),
+    new Image(new ArrayBuffer(1200), 800, 600),
+];
+const iterator = new ImageCollection(images);
+
+while (iterator.hasNext()) {
+    const image = iterator.next();
+    console.log(`Processing image with dimensions: ${image?.width}x${image?.height}`);
+}
+```
+
+---
+
+# 8. Memento Pattern
+
+## Purpose:
+Captures and restores an object's state, allowing for undo/redo functionality.
+
+## Usage Example:
+Saving and restoring the state of favorites in an image gallery.
+
+## Code:
+
+```ts
+class FavoriteState {
+    constructor(public readonly count: number) {}
+}
+
+class FavoriteStateManager {
+    private state: FavoriteState[] = [];
+    private currentStateIndex: number = -1;
+
+    addFavorite(count: number): void {
+        this.saveState(count);
+    }
+
+    removeFavorite(count: number): void {
+        this.saveState(count);
+    }
+
+    private saveState(count: number): void {
+        this.state = this.state.slice(0, this.currentStateIndex + 1);
+        this.state.push(new FavoriteState(count));
+        this.currentStateIndex++;
+    }
+
+    undo(): void {
+        if (this.currentStateIndex > 0) {
+            this.currentStateIndex--;
+            console.log(`Restored favorites count to: ${this.state[this.currentStateIndex].count}`);
+        }
+    }
+
+    redo(): void {
+        if (this.currentStateIndex < this.state.length - 1) {
+            this.currentStateIndex++;
+            console.log(`Restored favorites count to: ${this.state[this.currentStateIndex].count}`);
+        }
+    }
+}
+```
+
+---
+
+# 9. Observer Pattern
+
+## Purpose:
+Defines a one-to-many relationship where multiple objects are notified whenever a subject changes state.
+
+## Usage Example:
+Managing subscribers who want to be notified of changes in a favorites list.
+
+## Code:
+
+```ts
+interface FavoriteObserver {
+    updateFavoritesCount(count: number): void;
+}
+
+class FavoriteStore {
+    private count: number = 0;
+    private observers: Set<FavoriteObserver> = new Set();
+
+    addFavorite() {
+        this.count++;
+        this.notifyObservers();
+    }
+
+    removeFavorite() {
+        if (this.count > 0) {
+            this.count--;
+            this.notifyObservers();
+        }
+    }
+
+    subscribe(observer: FavoriteObserver) {
+        this.observers.add(observer);
+    }
+
+    unsubscribe(observer: FavoriteObserver) {
+        this.observers.delete(observer);
+    }
+
+    private notifyObservers() {
+        for (const observer of this.observers) {
+            observer.updateFavoritesCount(this.count);
+        }
+    }
+}
+```
+
+```ts
+// Usage:
+class FavoritesDisplay implements FavoriteObserver {
+    updateFavoritesCount(count: number) {
+        console.log(`Favorites count updated to: ${count}`);
+    }
+}
+
+const store = new FavoriteStore();
+const display = new FavoritesDisplay();
+
+store.subscribe(display);
+store.addFavorite(); // Favorites count updated to: 1
+store.removeFavorite(); // Favorites count updated to: 0
+```
+
+---
+
+# 10. Mediator Pattern
+
+## Purpose:
+Centralizes communication between different components, reducing direct dependencies and improving maintainability.
+
+## Usage Example:
+A mediator managing state synchronization between different UI components.
+
+## Code:
+
+```ts
+interface FavoriteMediator {
+    addFavorite(): void;
+    removeFavorite(): void;
+    subscribe(observer: FavoriteObserver): void;
+    unsubscribe(observer: FavoriteObserver): void;
+}
+
+class FavoriteStoreMediator implements FavoriteMediator {
+    private favoritesCount: number = 0;
+    private subscribers: Set<FavoriteObserver> = new Set();
+
+    addFavorite(): void {
+        this.favoritesCount++;
+        this.notifySubscribers();
+    }
+
+    removeFavorite(): void {
+        if (this.favoritesCount > 0) {
+            this.favoritesCount--;
+            this.notifySubscribers();
+        }
+    }
+
+    subscribe(observer: FavoriteObserver): void {
+        this.subscribers.add(observer);
+    }
+
+    unsubscribe(observer: FavoriteObserver): void {
+        this.subscribers.delete(observer);
+    }
+
+    private notifySubscribers(): void {
+        for (const observer of this.subscribers) {
+            observer.updateFavoritesCount(this.favoritesCount);
+        }
+    }
+}
+```
+
+```ts
+// Usage:
+const mediator = new FavoriteStoreMediator();
+mediator.subscribe(display);
+mediator.addFavorite(); // Favorites count updated to: 1
+```
+
+---
+
+# 11. Strategy Pattern
+
+## Purpose:
+Defines a family of algorithms, encapsulates each one, and makes them interchangeable based on the context.
+
+## Usage Example:
+Implementing different image sorting strategies in an application.
+
+## Code:
+
+```ts
+interface ImageSortingStrategy {
+    sort(images: Image[]): Image[];
+}
+
+class SortByResolution implements ImageSortingStrategy {
+    sort(images: Image[]): Image[] {
+        return images.sort((a, b) => (a.width * a.height) - (b.width * b.height));
+    }
+}
+
+class SortBySize implements ImageSortingStrategy {
+    sort(images: Image[]): Image[] {
+        return images.sort((a, b) => a.data.byteLength - b.data.byteLength);
+    }
+}
+
+class ImageSorter {
+    constructor(private sortingStrategy: ImageSortingStrategy) {}
+
+    setStrategy(sortingStrategy: ImageSortingStrategy) {
+        this.sortingStrategy = sortingStrategy;
+    }
+
+    sortImages(images: Image[]): Image[] {
+        return this.sortingStrategy.sort(images);
+    }
+}
+```
+
+```ts
+// Usage:
+const sorter = new ImageSorter(new SortByResolution());
+const sortedImages = sorter.sortImages(images);
+sorter.setStrategy(new SortBySize());
+const sortedBySize = sorter.sortImages(images);
+```
