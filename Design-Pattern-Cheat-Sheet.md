@@ -2,13 +2,13 @@ Design Patterns Cheat Sheet
 
 # 1. Factory Pattern
 
-## Purpose:
+## Purpose
 Abstracts object creation, allowing objects to be created without specifying the exact class.
 
-## Usage Example:
+## Usage Example
 Creating different types of payment gateways based on user selection (e.g., PayPal, CreditCard).
 
-## Code:
+### Code
 
 ```ts
 interface PaymentStrategy {
@@ -53,13 +53,13 @@ creditCard.processPayment(200);
 
 # 2. Builder Pattern
 
-## Purpose:
+## Purpose
 Constructs complex objects step-by-step, allowing different representations of the same type of object.
 
-## Usage Example:
+## Usage Example
 Building a complex image exporter configuration (format, resolution, quality).
 
-## Code:
+### Code
 
 ```ts
 class ImageExporterConfig {
@@ -126,13 +126,13 @@ const config = ImageExporterConfig.Builder
 
 # 3. Singleton Pattern
 
-## Purpose:
+## Purpose
 Ensures a class has only one instance and provides a global access point.
 
-## Usage Example:
+## Usage Example
 Managing a single instance of an HTTP request manager.
 
-## Code:
+### Code
 
 ```ts
 class HttpRequestManager {
@@ -163,13 +163,13 @@ httpManager.sendRequest('https://api.example.com');
 
 # 4. Adapter Pattern
 
-## Purpose:
+## Purpose
 Converts one interface to another, enabling incompatible interfaces to work together.
 
-## Usage Example:
+## Usage Example
 Adapting a legacy image loader to work with a modern API.
 
-## Code:
+### Code
 
 ```ts
 interface ImageLoader {
@@ -206,13 +206,13 @@ const image = loader.load('path/to/image.jpg');
 
 # 5. Decorator Pattern
 
-## Purpose:
+## Purpose
 Dynamically add responsibilities or behavior to an object.
 
-## Usage Example:
+## Usage Example
 Adding filters, resizing, and compression to image processing.
 
-## Code:
+### Code
 
 ```ts
 interface Image {
@@ -270,13 +270,13 @@ image.process();
 
 # 6. Proxy Pattern
 
-## Purpose:
+## Purpose
 Controls access to an object, adding extra functionality like caching, logging, or lazy loading.
 
-## Usage Example:
+## Usage Example
 Creating a proxy to control access to an image loader with caching.
 
-## Code:
+### Code
 
 ```ts
 interface ImageLoader {
@@ -317,13 +317,13 @@ const image2 = proxy.load('path/to/image.jpg');  // Returns cached image
 
 # 7. Iterator Pattern
 
-## Purpose:
+## Purpose
 Provides a way to access elements of a collection sequentially without exposing its underlying representation.
 
-## Usage Example:
+## Usage Example
 Iterating over a collection of images for processing.
 
-## Code:
+### Code
 
 ```ts
 interface Iterator<T> {
@@ -367,13 +367,13 @@ while (iterator.hasNext()) {
 
 # 8. Memento Pattern
 
-## Purpose:
+## Purpose
 Captures and restores an object's state, allowing for undo/redo functionality.
 
-## Usage Example:
+## Usage Example
 Saving and restoring the state of favorites in an image gallery.
 
-## Code:
+### Code
 
 ```ts
 class FavoriteState {
@@ -418,13 +418,13 @@ class FavoriteStateManager {
 
 # 9. Observer Pattern
 
-## Purpose:
+## Purpose
 Defines a one-to-many relationship where multiple objects are notified whenever a subject changes state.
 
-## Usage Example:
+## Usage Example
 Managing subscribers who want to be notified of changes in a favorites list.
 
-## Code:
+### Code
 
 ```ts
 interface FavoriteObserver {
@@ -483,13 +483,13 @@ store.removeFavorite(); // Favorites count updated to: 0
 
 # 10. Mediator Pattern
 
-## Purpose:
+## Purpose
 Centralizes communication between different components, reducing direct dependencies and improving maintainability.
 
-## Usage Example:
+## Usage Example
 A mediator managing state synchronization between different UI components.
 
-## Code:
+### Code
 
 ```ts
 interface FavoriteMediator {
@@ -542,13 +542,13 @@ mediator.addFavorite(); // Favorites count updated to: 1
 
 # 11. Strategy Pattern
 
-## Purpose:
+## Purpose
 Defines a family of algorithms, encapsulates each one, and makes them interchangeable based on the context.
 
-## Usage Example:
+## Usage Example
 Implementing different image sorting strategies in an application.
 
-## Code:
+### Code
 
 ```ts
 interface ImageSortingStrategy {
