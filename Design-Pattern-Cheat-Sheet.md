@@ -1,5 +1,3 @@
-Design Patterns Cheat Sheet
-
 # 1. Factory Pattern
 
 ## Purpose
