@@ -33,7 +33,7 @@
 
 * **Definition**: Reusable solutions to common design challenges.
 
-### 1. Creational Patterns
+### a. Creational Patterns
 These patterns focus on creating objects in a manner suitable to the situation.
 
 * **Factory**: Centralizes object creation to manage complexity and scalability.
@@ -45,7 +45,7 @@ These patterns focus on creating objects in a manner suitable to the situation.
 * **Singleton**: Ensures a single instance of a class, providing a global access point.
   - **Example**: `HttpRequestManager` - manages HTTP requests across the application.
 
-### 2. Structural Patterns
+### b. Structural Patterns
 These patterns define ways to organize relationships between entities to form larger structures.
 
 * **Adapter**: Adapts incompatible interfaces for compatibility.
@@ -60,7 +60,7 @@ These patterns define ways to organize relationships between entities to form la
 * **Proxy**: Controls access to an object, adding functionality like caching or lazy loading.
   - **Example**: `FavoriteProxy` - adds caching to avoid redundant operations in favorites management.
 
-### 3. Behavioral Patterns
+### c. Behavioral Patterns
 These patterns focus on communication and interaction between objects.
 
 * **Iterator**: Provides sequential access to elements in a collection without exposing its internal structure.
