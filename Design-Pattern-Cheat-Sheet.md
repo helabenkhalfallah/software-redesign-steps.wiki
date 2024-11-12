@@ -15,13 +15,13 @@ interface PaymentStrategy {
 
 class PayPalPayment implements PaymentStrategy {
     pay(amount: number) {
-        console.log(\`Paid \${amount} using PayPal.\`);
+        console.log(`Paid ${amount} using PayPal.`);
     }
 }
 
 class CreditCardPayment implements PaymentStrategy {
     pay(amount: number) {
-        console.log(\`Paid \${amount} using Credit Card.\`);
+        console.log(`Paid ${amount} using Credit Card.`);
     }
 }
 
@@ -146,7 +146,7 @@ class HttpRequestManager {
     }
 
     sendRequest(url: string) {
-        console.log(\`Sending request to: \${url}\`);
+        console.log(`Sending request to: ${url}`);
     }
 }
 ```
@@ -180,7 +180,7 @@ class Image {
 
 class LegacyImageLoader {
     legacyLoad(path: string): Image {
-        console.log(\`Loading image from legacy system: \${path}\`);
+        console.log(`Loading image from legacy system: ${path}`);
         return new Image(new ArrayBuffer(100), 640, 480);
     }
 }
@@ -221,7 +221,7 @@ class BaseImage implements Image {
     constructor(public data: ArrayBuffer, public width: number, public height: number) {}
 
     process() {
-        console.log(\`Processing base image with dimensions: \${this.width}x\${this.height}\`);
+        console.log(`Processing base image with dimensions: ${this.width}x${this.height}`);
     }
 }
 
@@ -283,7 +283,7 @@ interface ImageLoader {
 
 class RealImageLoader implements ImageLoader {
     load(path: string): Image {
-        console.log(\`Loading image from: \${path}\`);
+        console.log(`Loading image from: ${path}`);
         return new Image(new ArrayBuffer(1500), 800, 600);
     }
 }
